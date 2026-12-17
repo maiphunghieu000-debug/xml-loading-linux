@@ -1,0 +1,15 @@
+# Dependencies & Build Caches
+node_modules/
+src-tauri/target/
+
+# Portable runtime logs & backups
+*.log
+*.log.tmp
+*.log.bak
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

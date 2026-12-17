@@ -1,0 +1,14 @@
+{
+  "name": "xml-invoice-desktop",
+  "version": "1.0.0",
+  "description": "Phần mềm Bóc Tách Hóa Đơn Điện Tử XML TT78/NĐ123",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^1.6.0"
+  }
+}
+

@@ -1,0 +1,87 @@
+name: Build & Publish Native Rust Linux AppImage
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux-appimage:
+    name: Build 100% Native Rust Linux AppImage (x86_64)
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux native build & AppImage dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            pkg-config \
+            libxkbcommon-dev \
+            libxcb-render0-dev \
+            libxcb-shape0-dev \
+            libxcb-xfixes0-dev \
+            libx11-dev \
+            libxi-dev \
+            libgl1-mesa-dev \
+            libwayland-dev \
+            fonts-noto-core \
+            desktop-file-utils \
+            squashfs-tools \
+            file \
+            curl
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust-native-linux
+
+      - name: Run Rust unit tests (XML parser, portable store, Excel formula engine)
+        working-directory: rust-native-linux
+        run: cargo test --verbose
+
+      - name: Build release binary and package Linux AppImage
+        working-directory: rust-native-linux
+        env:
+          APP_VERSION: "1.0.0"
+          ARCH: "x86_64"
+        run: |
+          chmod +x packaging/linux/build-appimage.sh
+          ./packaging/linux/build-appimage.sh
+
+      - name: Upload AppImage as Workflow Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: XMLInvoiceParser-Linux-x86_64-AppImage
+          path: |
+            rust-native-linux/dist-linux/*.AppImage
+            rust-native-linux/dist-linux/*.AppImage.sha256
+
+      - name: Publish AppImage to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: linux-appimage-v1.0.0
+          name: XMLInvoiceParser Linux Native AppImage (v1.0.0)
+          body: |
+            ## XMLInvoiceParser — 100% Native Rust Linux AppImage (x86_64)
+            - Ported hoàn toàn từ dự án [Xml-loading](https://github.com/maiphunghieu000-debug/Xml-loading) sang Rust Native Linux (`eframe/egui` + `rustls` + `xdg-portal` + `rust_xlsxwriter`).
+            - Không dùng WebView2/WebKitGTK, không dùng Tauri/Electron, chạy trực tiếp bằng 1 file `.AppImage` duy nhất trên hầu hết bản phân phối Linux.
+
+            ### Cách chạy trên Linux:
+            ```bash
+            chmod +x XMLInvoiceParser-1.0.0-x86_64.AppImage
+            ./XMLInvoiceParser-1.0.0-x86_64.AppImage
+            ```
+          files: |
+            rust-native-linux/dist-linux/XMLInvoiceParser-1.0.0-x86_64.AppImage
+            rust-native-linux/dist-linux/XMLInvoiceParser-1.0.0-x86_64.AppImage.sha256
+          make_latest: true

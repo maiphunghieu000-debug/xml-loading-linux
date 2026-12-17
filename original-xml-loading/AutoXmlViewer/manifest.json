@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Viewer Hóa Đơn XML",
+  "version": "3.4",
+  "description": "Tự động mở và nạp file XML từ máy tính lên tracuuhoadon.vn",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "file:///*",
+    "https://tracuuhoadon.vn/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://tracuuhoadon.vn/*"
+      ],
+      "js": [
+        "content_tracuu.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.hieu.xmlparser</id>
+  <name>XMLInvoiceParser</name>
+  <summary>Trình bóc tách hóa đơn điện tử XML (TT78/NĐ123) và đồng bộ Cổng Thuế GDT — 100% Rust Native Linux</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>
+      Ứng dụng desktop Linux viết hoàn toàn bằng Rust Native (eframe/egui, không WebView/Tauri)
+      dùng để đọc hàng loạt hóa đơn điện tử XML theo Thông tư 78/2021/TT-BTC và Nghị định 123/2020/NĐ-CP,
+      khử trùng lặp, ánh xạ cột công thức xuất Excel (.xlsx), lưu trạng thái portable và kết nối trực tiếp
+      Cổng Hóa đơn điện tử Tổng cục Thuế (hoadondientu.gdt.gov.vn).
+    </p>
+  </description>
+  <launchable type="desktop-id">xml-invoice-parser.desktop</launchable>
+  <url type="homepage">https://github.com/maiphunghieu000-debug/Xml-loading</url>
+  <provides>
+    <binary>xml-invoice-parser</binary>
+  </provides>
+  <releases>
+    <release version="1.0.0" date="2026-12-17" />
+  </releases>
+</component>

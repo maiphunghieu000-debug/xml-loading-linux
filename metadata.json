@@ -1,0 +1,6 @@
+{
+  "name": "XMLInvoiceParser Linux Native",
+  "description": "Clone dự án Xml-loading, port sang ứng dụng 100% Rust Native Linux (eframe/egui) đóng gói AppImage kèm trình bóc tách hóa đơn điện tử XML TT78/NĐ123 trực tuyến.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

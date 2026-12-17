@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=XMLInvoiceParser
+GenericName=Trình Bóc Tách Hóa Đơn Điện Tử XML (TT78/NĐ123)
+Comment=Ứng dụng Rust Native Linux bóc tách hóa đơn điện tử XML TT78/NĐ123, xuất Excel (.xlsx) và đồng bộ Cổng Thuế GDT
+Exec=xml-invoice-parser
+Icon=xml-invoice-parser
+Terminal=false
+Categories=Office;Finance;Utility;
+MimeType=application/xml;text/xml;
+StartupNotify=true
+StartupWMClass=XMLInvoiceParser
